@@ -22,11 +22,11 @@ export default function CoreValues({ tone = 'white' }) {
                 delay={i * 90}
                 className="border-r border-b border-charcoal/10"
               >
-                <div className="group relative h-full p-8 transition-colors duration-500 hover:bg-charcoal md:p-10">
+                <div className="group relative flex h-full flex-col p-8 transition-colors duration-500 hover:bg-charcoal md:p-9 xl:p-10">
                   <div className="flex items-center">
                     <Icon className="h-7 w-7 text-gold" strokeWidth={1.1} />
                   </div>
-                  <h3 className="mt-14 text-[1.7rem] leading-tight transition-colors duration-500 group-hover:text-white">
+                  <h3 className="mt-12 text-[1.5rem] leading-[1.2] transition-colors duration-500 group-hover:text-white sm:min-h-[2.4em] md:mt-14 xl:text-[1.6875rem]">
                     {v.title}
                   </h3>
                   <p className="mt-5 text-[14px] leading-7 text-charcoal/65 transition-colors duration-500 group-hover:text-white/75">
