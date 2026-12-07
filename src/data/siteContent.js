@@ -7,6 +7,7 @@ export const COMPANY = {
   name: 'Alliance International',
   domain: 'www.aiexim.co',
   tagline: 'Premium Agro Commodities · Import & Export',
+  footerTagline: 'Global Reach, Local Roots.',
   footerIntro:
     'A joint venture between Alpha Food Ingredients and United Raw Material, connecting the world with the finest agro commodities.',
 };

@@ -15,7 +15,8 @@ export default function Footer() {
         <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Logo light height="h-10 sm:h-12" />
-            <p className="mt-7 max-w-sm text-[14px] leading-7 text-white/50">{COMPANY.footerIntro}</p>
+            <p className="mt-4 font-serif text-[1.15rem] tracking-wide text-gold italic">{COMPANY.footerTagline}</p>
+            <p className="mt-5 max-w-sm text-[14px] leading-7 text-white/50">{COMPANY.footerIntro}</p>
             <p className="mt-6 text-[12px] tracking-[0.18em] text-gold uppercase">{COMPANY.domain}</p>
           </div>
 
