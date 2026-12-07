@@ -1,5 +1,39 @@
 import { getCatalog, getCatalogSync } from './apiClient.js';
 
+const MIN_FEATURED_COUNT = 3;
+
+/**
+ * Picks featured products, topping up from active products (preferring distinct
+ * categories) so the homepage 3-column showcase always has at least 3 cards when
+ * enough active products exist.
+ */
+function pickFeatured(products, limit, minCount = MIN_FEATURED_COUNT) {
+  const featured = products.filter((p) => p.featured);
+  if (featured.length < minCount && products.length > featured.length) {
+    const usedIds = new Set(featured.map((p) => p.id));
+    const usedCats = new Set(featured.map((p) => p.categoryId));
+
+    // Prefer products from categories not yet represented
+    for (const p of products) {
+      if (featured.length >= minCount) break;
+      if (!usedIds.has(p.id) && !usedCats.has(p.categoryId)) {
+        featured.push(p);
+        usedIds.add(p.id);
+        usedCats.add(p.categoryId);
+      }
+    }
+    // Fill any remaining slots with active products if still below minCount
+    for (const p of products) {
+      if (featured.length >= minCount) break;
+      if (!usedIds.has(p.id)) {
+        featured.push(p);
+        usedIds.add(p.id);
+      }
+    }
+  }
+  return typeof limit === 'number' ? featured.slice(0, limit) : featured;
+}
+
 /** Synchronous accessors for instant Frame 1 rendering */
 export function getCachedProducts() {
   const { products } = getCatalogSync();
@@ -13,8 +47,7 @@ export function getCachedProductsByCategory(categorySlug) {
 
 export function getCachedFeaturedProducts(limit) {
   const { products } = getCatalogSync();
-  const featured = products.filter((p) => p.featured);
-  return typeof limit === 'number' ? featured.slice(0, limit) : featured;
+  return pickFeatured(products, limit);
 }
 
 export function getCachedProductBySlug(productSlug, categorySlug) {
@@ -52,11 +85,10 @@ export async function getProductBySlug(productSlug, categorySlug) {
   );
 }
 
-/** Products marked featured = Yes / TRUE. */
+/** Products marked featured = Yes / TRUE (topped up to at least 3 active products). */
 export async function getFeaturedProducts(limit) {
   const { products } = await getCatalog();
-  const featured = products.filter((p) => p.featured);
-  return typeof limit === 'number' ? featured.slice(0, limit) : featured;
+  return pickFeatured(products, limit);
 }
 
 /** Other products in the same category (for the details page). */
