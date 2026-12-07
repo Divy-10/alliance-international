@@ -28,8 +28,8 @@ export default function Hero() {
           <h1
             className="anim-fade-up font-serif text-[2.85rem] leading-[1.05] !text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] sm:text-6xl md:text-7xl lg:text-[5.25rem]"
           >
-            Connecting Global Markets Through{' '}
-            <em className="font-normal italic text-[#e5d8be]">Premium</em> Agro Commodities.
+            Connecting <em className="font-normal italic text-[#e5d8be]">Global Markets</em> Through Premium{' '}
+            <em className="font-normal italic text-[#e5d8be]">Agro Commodities</em>.
           </h1>
 
           {/* Subtitle & Value Proposition */}
