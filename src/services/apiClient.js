@@ -11,7 +11,7 @@ import { normalizeCategory, normalizeProduct, isActive, byDisplayOrder } from '.
 import demoCategories from '../data/demoCategories.json';
 import demoProducts from '../data/demoProducts.json';
 
-const STORAGE_KEY = 'ai_catalog_swr_v14';
+const STORAGE_KEY = 'ai_catalog_swr_v15';
 
 export class ApiError extends Error {
   constructor(message, cause) {
@@ -222,7 +222,7 @@ export async function postEnquiry(payload) {
     throw new ApiError('Enquiry submission is not enabled.');
   }
   // text/plain keeps this a "simple" request (no CORS preflight).
-  const response = await fetch(API_CONFIG.appsScriptUrl, {
+  const response = await fetch(API_CONFIG.enquiryAppsScriptUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ action: 'enquiry', ...payload }),
