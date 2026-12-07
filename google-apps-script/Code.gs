@@ -91,7 +91,7 @@ function doGet(e) {
     return json_({ success: true, data: data, meta: { generatedAt: new Date().toISOString() } });
   } catch (err) {
     console.error(err);
-    return json_({ success: false, error: { code: 'SERVER_ERROR', message: 'Unable to read the catalogue.' } });
+    return json_({ success: false, error: { code: 'SERVER_ERROR', message: 'Unable to read the catalogue: ' + err.message } });
   }
 }
 
@@ -232,7 +232,18 @@ function getCatalog_() {
 
 /** Reads a sheet into an array of objects keyed by the (lower-cased) header row. */
 function readSheet_(name) {
-  var sheet = getSpreadsheet_().getSheetByName(name);
+  var ss = getSpreadsheet_();
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    var target = String(name || '').trim().toLowerCase();
+    var all = ss.getSheets();
+    for (var i = 0; i < all.length; i++) {
+      if (String(all[i].getName() || '').trim().toLowerCase() === target) {
+        sheet = all[i];
+        break;
+      }
+    }
+  }
   if (!sheet) throw new Error('Sheet "' + name + '" not found.');
   var values = sheet.getDataRange().getDisplayValues();
   if (values.length < 2) return [];

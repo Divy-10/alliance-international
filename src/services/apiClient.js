@@ -11,7 +11,7 @@ import { normalizeCategory, normalizeProduct, isActive, byDisplayOrder } from '.
 import demoCategories from '../data/demoCategories.json';
 import demoProducts from '../data/demoProducts.json';
 
-const STORAGE_KEY = 'ai_catalog_swr_v13';
+const STORAGE_KEY = 'ai_catalog_swr_v14';
 
 export class ApiError extends Error {
   constructor(message, cause) {
@@ -21,9 +21,9 @@ export class ApiError extends Error {
   }
 }
 
-function prepare({ categories = [], products = [] }) {
-  const sourceCats = categories && categories.length > 0 ? categories : demoCategories;
-  const sourceProds = products && products.length > 0 ? products : demoProducts;
+function prepare({ categories, products }) {
+  const sourceCats = Array.isArray(categories) ? categories : demoCategories;
+  const sourceProds = Array.isArray(products) ? products : demoProducts;
 
   const cats = sourceCats.map(normalizeCategory).filter((c) => c && isActive(c.status)).sort(byDisplayOrder);
 
@@ -69,7 +69,7 @@ function initCache() {
     const saved = typeof window !== 'undefined' ? window.localStorage.getItem(STORAGE_KEY) : null;
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (parsed?.data?.categories?.length && parsed?.data?.products?.length) {
+      if (Array.isArray(parsed?.data?.categories) && parsed.data.categories.length > 0 && Array.isArray(parsed?.data?.products)) {
         cache = parsed;
         return;
       }
@@ -129,12 +129,19 @@ async function loadFromAppsScript() {
     throw new ApiError('The catalogue returned an unexpected response. Check the Apps Script deployment access is set to "Anyone".', err);
   }
 
-  if (!json || json.success === false || !json.data || (!json.data.categories?.length && !json.data.products?.length)) {
-    throw new ApiError(json?.error?.message || 'The catalogue returned no products or categories.');
+  if (
+    !json ||
+    json.success === false ||
+    !json.data ||
+    !Array.isArray(json.data.categories) ||
+    !Array.isArray(json.data.products) ||
+    json.data.categories.length === 0
+  ) {
+    throw new ApiError(json?.error?.message || 'The catalogue returned no categories.');
   }
 
   const data = json.data || {};
-  return { categories: data.categories || [], products: data.products || [] };
+  return { categories: data.categories, products: data.products };
 }
 
 /** Synchronous accessor returning catalogue data immediately on Frame 1. */
