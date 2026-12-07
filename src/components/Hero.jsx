@@ -24,18 +24,9 @@ export default function Hero() {
       {/* 2. TEXT CONTENT — Positioned directly ON TOP of the image */}
       <div className="container-x relative z-10 flex flex-1 flex-col justify-center pt-32 pb-12 md:pt-40 md:pb-16">
         <div className="max-w-3xl">
-          {/* Eyebrow badge */}
-          <div className="anim-fade-up inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-black/60 px-4 py-1.5 shadow-xl backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-gold shadow-[0_0_8px_#b49a68]" />
-            <span className="text-[11px] font-semibold tracking-[0.26em] text-gold uppercase">
-              International Agro-Commodity Export
-            </span>
-          </div>
-
           {/* Main Headline directly over image */}
           <h1
-            className="anim-fade-up mt-6 font-serif text-[2.85rem] leading-[1.05] !text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] sm:text-6xl md:text-7xl lg:text-[5.25rem]"
-            style={{ animationDelay: '100ms' }}
+            className="anim-fade-up font-serif text-[2.85rem] leading-[1.05] !text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] sm:text-6xl md:text-7xl lg:text-[5.25rem]"
           >
             Connecting Global Markets Through{' '}
             <em className="font-normal italic text-[#e5d8be]">Premium</em> Agro Commodities.
