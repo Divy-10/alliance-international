@@ -61,7 +61,7 @@ export default function Contact() {
                         href={href}
                         target={href.startsWith('http') ? '_blank' : undefined}
                         rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="mt-2 block whitespace-pre-line text-[15px] font-medium leading-relaxed text-charcoal transition-colors hover:text-gold hover:underline underline-offset-4"
+                        className="mt-2 block whitespace-pre-line text-[14.5px] font-medium leading-relaxed text-charcoal transition-colors hover:text-gold hover:underline underline-offset-4"
                       >
                         {value}
                       </a>
