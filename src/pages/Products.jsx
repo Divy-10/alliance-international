@@ -51,7 +51,7 @@ export default function Products() {
               <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
                 {categories.map((c, i) => (
                   <Reveal key={c.id} delay={(i % 3) * 90}>
-                    <CategoryCard category={c} index={i} />
+                    <CategoryCard category={c} />
                   </Reveal>
                 ))}
               </div>

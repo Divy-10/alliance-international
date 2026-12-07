@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SmartImage from './SmartImage.jsx';
 
-export default function CategoryCard({ category, index }) {
+export default function CategoryCard({ category }) {
   const to = `/products/${category.slug}`;
   return (
     <article className="group">
@@ -17,10 +17,7 @@ export default function CategoryCard({ category, index }) {
       </Link>
       <div className="mt-6 flex items-start justify-between gap-6 border-b border-charcoal/10 pb-6">
         <div className="min-w-0">
-          {typeof index === 'number' && (
-            <p className="font-serif text-sm text-gold italic">{String(index + 1).padStart(2, '0')}</p>
-          )}
-          <h3 className="mt-1 text-[1.85rem] leading-tight">
+          <h3 className="text-[1.85rem] leading-tight">
             <Link to={to} className="transition-colors hover:text-charcoal/70">
               {category.name}
             </Link>
