@@ -50,8 +50,7 @@ export default function Contact() {
         <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-4">
             <p className="eyebrow">Our Contacts</p>
-            <h2 className="mt-6 text-[2.4rem] leading-[1.1]">Get in touch with Alliance International.</h2>
-            <ul className="mt-12 border-t border-charcoal/10">
+            <ul className="mt-8 border-t border-charcoal/10">
               {details.map(({ icon: Icon, label, value, href, isPlaceholder }) => (
                 <li key={label} className="flex gap-5 border-b border-charcoal/10 py-6">
                   <Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold" strokeWidth={1.25} />
@@ -105,8 +104,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-8">
-            <p className="eyebrow">Enquiry Form</p>
-            <h2 className="mt-6 mb-12 text-[2.4rem] leading-[1.1]">Send us your requirement.</h2>
+            <p className="eyebrow mb-8">Enquiry Form</p>
             <ContactForm key={initialProduct} productOptions={productOptions} initialProduct={initialProduct} />
           </Reveal>
         </div>
