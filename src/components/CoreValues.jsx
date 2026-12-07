@@ -20,21 +20,20 @@ export default function CoreValues({ tone = 'white' }) {
               <Reveal
                 key={v.key}
                 delay={i * 90}
-                className="group relative border-r border-b border-charcoal/10 p-8 transition-colors duration-500 hover:bg-charcoal md:p-10"
+                className="border-r border-b border-charcoal/10"
               >
-                <div className="flex items-center justify-between">
-                  <Icon className="h-7 w-7 text-gold" strokeWidth={1.1} />
-                  <span className="font-serif text-sm text-charcoal/30 italic transition-colors group-hover:text-white/40">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
+                <div className="group relative h-full p-8 transition-colors duration-500 hover:bg-charcoal md:p-10">
+                  <div className="flex items-center">
+                    <Icon className="h-7 w-7 text-gold" strokeWidth={1.1} />
+                  </div>
+                  <h3 className="mt-14 text-[1.7rem] leading-tight transition-colors duration-500 group-hover:text-white">
+                    {v.title}
+                  </h3>
+                  <p className="mt-5 text-[14px] leading-7 text-charcoal/65 transition-colors duration-500 group-hover:text-white/75">
+                    {v.text}
+                  </p>
+                  <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gold transition-all duration-700 group-hover:w-full" />
                 </div>
-                <h3 className="mt-14 text-[1.7rem] leading-tight transition-colors duration-500 group-hover:text-white">
-                  {v.title}
-                </h3>
-                <p className="mt-5 text-[14px] leading-7 text-charcoal/65 transition-colors duration-500 group-hover:text-white/75">
-                  {v.text}
-                </p>
-                <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-gold transition-all duration-700 group-hover:w-full" />
               </Reveal>
             );
           })}
