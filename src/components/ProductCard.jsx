@@ -27,7 +27,7 @@ export default function ProductCard({ product, showCategory = false }) {
         {showCategory && (
           <p className="text-[10px] font-semibold tracking-[0.26em] text-gold uppercase">{product.categoryName}</p>
         )}
-        <h3 className={`text-[1.6rem] leading-tight ${showCategory ? 'mt-3' : ''}`}>
+        <h3 className={`text-[1.45rem] leading-[1.2] xl:text-[1.6rem] ${showCategory ? 'mt-3' : ''}`}>
           <Link to={to} className="transition-colors hover:text-charcoal/70">
             {product.name}
           </Link>

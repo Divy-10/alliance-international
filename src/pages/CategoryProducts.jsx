@@ -161,7 +161,7 @@ export default function CategoryProducts() {
           {visible.length > 0 && (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {visible.map((p, i) => (
-                <Reveal key={p.id} delay={(i % 3) * 80}>
+                <Reveal key={p.id} delay={(i % 3) * 80} className="h-full">
                   <ProductCard product={p} />
                 </Reveal>
               ))}

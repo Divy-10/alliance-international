@@ -37,7 +37,7 @@ export default function Products() {
           </div>
 
           <div className="mt-16">
-            {loading && <CardGridSkeleton count={6} aspect="aspect-[4/5]" />}
+            {loading && <CardGridSkeleton count={6} aspect="aspect-[4/3]" />}
             {error && <ErrorState error={error} onRetry={reload} />}
             {categories && categories.length === 0 && (
               <EmptyState
@@ -48,9 +48,9 @@ export default function Products() {
               />
             )}
             {categories && categories.length > 0 && (
-              <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {categories.map((c, i) => (
-                  <Reveal key={c.id} delay={(i % 3) * 90}>
+                  <Reveal key={c.id} delay={(i % 3) * 90} className="h-full">
                     <CategoryCard category={c} />
                   </Reveal>
                 ))}
