@@ -16,15 +16,15 @@ export default function Home() {
 
       {/* Introduction */}
       <section id="intro" className="section-y scroll-mt-20 bg-ivory">
-        <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-20">
-          <Reveal className="relative isolate lg:col-span-5">
+        <div className="container-x grid gap-16 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="relative isolate lg:col-span-4">
             <SmartImage src={IMAGES.about} alt="Agricultural fields at harvest" label="Agricultural sourcing" className="aspect-[4/5]" />
             <div className="absolute -right-4 -bottom-4 -z-0 hidden h-full w-full border border-gold/40 lg:block" aria-hidden="true" style={{ zIndex: -1 }} />
           </Reveal>
-          <div className="flex flex-col justify-center lg:col-span-7 lg:pl-6">
+          <div className="flex flex-col justify-center lg:col-span-8 lg:pl-6">
             <Reveal>
               <p className="eyebrow">About Alliance International</p>
-              <h2 className="display-2 mt-6">Bridging Agriculture and Global Markets.</h2>
+              <h2 className="display-2 mt-6 lg:text-[2.5rem] xl:text-[2.85rem]">Bridging Agriculture and Global Markets.</h2>
             </Reveal>
             <Reveal delay={120}>
               <p className="mt-10 font-serif text-[1.65rem] leading-[1.45] text-charcoal/80 italic">{ABOUT_SHORT[0]}</p>

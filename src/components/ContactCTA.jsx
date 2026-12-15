@@ -15,7 +15,7 @@ export default function ContactCTA() {
         ))}
       </svg>
       <div className="container-x relative py-24 md:py-32">
-        <Reveal className="mx-auto max-w-3xl text-center">
+        <Reveal className="mx-auto max-w-5xl text-center">
           <p className="eyebrow justify-center">Partner With Us</p>
           <h2 className="display-2 mt-6 !text-white">Let&rsquo;s Build a Trusted Global Partnership.</h2>
           <p className="mx-auto mt-6 max-w-xl text-[1.0625rem] leading-8 text-white/60">

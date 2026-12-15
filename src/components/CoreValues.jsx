@@ -9,9 +9,7 @@ export default function CoreValues({ tone = 'white' }) {
   return (
     <section className={`section-y ${tone === 'white' ? 'bg-white' : 'bg-ivory'}`}>
       <div className="container-x">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <SectionHeading eyebrow="Our Core Values" title="The principles behind every shipment." className="lg:col-span-7" />
-        </div>
+        <SectionHeading eyebrow="Our Core Values" title="The principles behind every shipment." />
 
         <div className="mt-16 grid border-t border-l border-charcoal/10 sm:grid-cols-2 lg:grid-cols-4">
           {CORE_VALUES.map((v, i) => {
